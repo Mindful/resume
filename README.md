@@ -1,13 +1,13 @@
 # Resume
 This repository holds my personal resume, and a simple script to build variations of it in multiple lengths/languages. 
 
-## PII
-Personally identifiable information is intentionally excluded from the repo and has to be added by creating a file that contains entries like this
+## Building PDFs
+
+Run `python3 make.py` to build the English and Japanese versions in `pdfs/`.
+The `nopii` versions include the public contact block. To also build `pii`
+versions with a phone number, create a local `pii.tex` with this command:
 ```latex
 \newcommand{\phonenumber}{xxx-yyy-zzzz}
-\newcommand{\email}{email@domain.com}
-\newcommand{\linkedin}{www.linkedin.com/in/linkedinid/}
-\newcommand{\github}{https://github.com/githubid/}
 ```
 
 ## Requirements

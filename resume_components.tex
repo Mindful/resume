@@ -1,6 +1,6 @@
 \documentclass[10pt,a4paper]{article}
 
-\usepackage{tikz} %Graphics
+\usepackage{xcolor}
 \usepackage[a4paper]{geometry} %define page styles using geometry	
 \usepackage{enumitem} %Lists
 \usepackage{etoolbox} %Toggles
@@ -34,13 +34,13 @@
 % Toggle Definitions
 % ---------------
 
-\newtoggle{ja} %Show Japanese text?
-\newtoggle{en} %Show English text? 
 \newtoggle{photo} %Show photo?
 \newtoggle{summary} %Show summary? (in long version)
 \newtoggle{pii} % Contact info in the upper right hand corner?
 \newtoggle{useja} % Easy switch between japanese and english
 \newtoggle{interpreter} % interpreter resume?
+
+\AtBeginDocument{\iftoggle{pii}{\input{pii.tex}}{}}
 
 
 % ---------------
@@ -51,47 +51,48 @@
 \newcommand{\quarterlinebreak}{\\\vspace{-0.75\baselineskip}}
 \renewcommand{\labelitemi}{$\bullet$} % Make list bullets triangles
 
-\newcommand{\majorsection}[1]
-{
-	{\noindent\huge\textcolor{black}{\textbf{#1}}}\\[0.25\baselineskip]
+\newcommand{\entrygap}[1]{\par\vspace{#1}}
+
+\newcommand{\majorsection}[1]{
+	\par\noindent{\huge\textbf{#1}}\entrygap{0.25\baselineskip}
 }
 
 \newcommand{\jobexperience}[6]{
 	\vspace{5pt}
-	\begin{minipage}{\linewidth}
-		\begin{tabularx}{\textwidth}{@{}lX@{}}
+	\noindent\begin{minipage}{\linewidth}
+		\begin{tabularx}{\linewidth}{@{}lX@{}}
 			\large\textbf{#1} & {\large\hfill\textbf{#3}} \\
 			\textbf{#2} & \hfill #4 -- #5\\
 		\end{tabularx}
 		#6
-	\end{minipage}\\[0.1\baselineskip]
+	\end{minipage}\entrygap{0.1\baselineskip}
 }
 
 \newcommand{\project}[3]{
 	\noindent{\textbf{#1}}\hfill#2\\
-	#3\\[0.3\baselineskip]
+	#3\entrygap{0.3\baselineskip}
 }
 
 \newcommand{\award}[1]{
-$\bullet$ \raggedright #1 \\[0.3\baselineskip]
+	{\raggedright\noindent $\bullet$ #1\entrygap{0.3\baselineskip}}
 }
 
 \newcommand{\education}[4]{
 	\noindent{\large\textbf{#3}} \\
-	 \iftoggle{interpreter}{\textbf{#1 / #2}\\#4}{#1 / #2}\\[0.3\baselineskip]
+	\iftoggle{interpreter}{\textbf{#1 / #2}\\#4}{#1 / #2}\entrygap{0.3\baselineskip}
 }
 
 \newcommand{\resumelink}[2]{\ifstrempty{#1}{#2}{\href{#1}{#2}}}
 
 \newcommand{\paper}[4]{
-\noindent\resumelink{#4}{\textbf{#1}\\#2\\#3}\\[0.3\baselineskip]
+	\noindent\resumelink{#4}{\textbf{#1}\\#2\\#3}\entrygap{0.3\baselineskip}
 }
 
 
 \newcommand{\interpretingexperience}[4]{
 	\noindent\begin{minipage}{\linewidth}
-	\begin{tabularx}{\textwidth}{@{}lX@{}}
-		\begin{tabular}[x]{@{}l@{}}
+	\begin{tabularx}{\linewidth}{@{}lX@{}}
+		\begin{tabular}{@{}l@{}}
 			\large\textbf{#1} \\
 			#2
 		\end{tabular}
@@ -99,12 +100,12 @@ $\bullet$ \raggedright #1 \\[0.3\baselineskip]
 		{\hfill\textbf{#3}}
 	\end{tabularx}
 	#4
-	\end{minipage}\\[0.4\baselineskip]
+	\end{minipage}\entrygap{0.4\baselineskip}
 }
 % -------------
 %   Languages
 % --------------
 
 % Multi language text - this has to be one line or it generates extra whitespace
-\newcommand{\mlt}[2]{\iftoggle{en}{#1}{}\iftoggle{ja}{#2}{}}
+\newcommand{\mlt}[2]{\iftoggle{useja}{#2}{#1}}
 

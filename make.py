@@ -1,47 +1,36 @@
 from itertools import product
-from subprocess import run
+from pathlib import Path
 from shutil import copyfile
-from os import remove
-from os.path import exists
-
-if not exists('pii.tex'):
-	print('Missing pii.tex, aborting')
-	exit(1)
-
-toggle_placeholder = r'%TOGGLES%'
-file_placeholder = r'%FILE%'
-base_compile_string = r'\AtBeginDocument{' + toggle_placeholder + r'}\input{' + file_placeholder + '}'
-base_command = 'xelatex -synctex=1 -interaction=nonstopmode'
-
-if exists('resume.pdf'):
-	remove('resume.pdf')
-
-def compile_toggle(toggle, value):
-	if value:
-		return r'\toggletrue{' + toggle + '}'
-	else:
-		return r'\togglefalse{' + toggle + '}'
+from subprocess import run
+from tempfile import TemporaryDirectory
 
 
-def compile_for_toggle_combinations(filename, toggles):
-	for toggle_values in product([True, False], repeat=len(toggles)):
-		toggle_string = ''.join(compile_toggle(toggle, value) for toggle, value in zip(toggles, toggle_values))
-		compile_string = base_compile_string.replace(toggle_placeholder, toggle_string).replace(file_placeholder, filename)
+def main():
+    root = Path(__file__).resolve().parent
+    pdfs = root / 'pdfs'
+    pdfs.mkdir(exist_ok=True)
+    contact_variants = ('nopii', 'pii') if (root / 'pii.tex').is_file() else ('nopii',)
 
-		file_identifier = '-'.join(toggle if value else 'no'+toggle for toggle, value in zip(toggles, toggle_values))
-		target_filename = 'pdfs/' + filename + '-' + file_identifier + '.pdf'
-		print(target_filename)
-		print(base_command + ' "' + compile_string +'"')
-		run(base_command.split(), input=bytes(compile_string, 'utf-8'), check=True, capture_output=True)
+    with TemporaryDirectory(prefix='resume-build-') as build:
+        for name, contact, language in product(
+            ('resume', 'interpreter_resume'), contact_variants, ('nouseja', 'useja')
+        ):
+            toggles = ''.join(
+                rf'\toggletrue{{{toggle}}}'
+                for toggle in (contact, language)
+                if toggle in ('pii', 'useja')
+            )
+            source = rf'\AtBeginDocument{{{toggles}}}\input{{{name}.tex}}'
+            target = pdfs / f'{name}-{contact}-{language}.pdf'
+            print(target.relative_to(root), flush=True)
+            run(
+                ['xelatex', '-interaction=nonstopmode', '-halt-on-error',
+                 f'-jobname={name}', f'-output-directory={build}', source],
+                cwd=root,
+                check=True,
+            )
+            copyfile(Path(build) / f'{name}.pdf', target)
 
-		copyfile(filename+'.pdf', target_filename)
 
-
-compile_for_toggle_combinations('resume', ['pii', 'useja'])
-compile_for_toggle_combinations('interpreter_resume', ['pii', 'useja'])
-
-
-
-
-
-
+if __name__ == '__main__':
+    main()

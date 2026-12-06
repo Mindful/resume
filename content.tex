@@ -19,21 +19,17 @@
 \newcommand{\header}[1]{
 	\vspace*{-1cm}
 	\noindent
-	\begin{tabularx}{\textwidth}{@{}lX@{}}
-		\begin{minipage}{0.5\linewidth}
-			\vspace*{\fill}
-			{\huge{\textbf{Joshua Tanner}}} \\
-			#1
-		\end{minipage} &
-		\hspace*{-6.5em}% ← shift the table left
-		\begin{tabular}{l@{\hspace{5pt}}l@{\hspace{2em}}l@{\hspace{5pt}}l}
+	\begin{tabularx}{\linewidth}{@{}Xr@{}}
+		{\huge\textbf{Joshua Tanner}}\par
+		#1\iftoggle{pii}{\enspace\mbox{\faPhone\enspace\phonenumber}}{} &
+		\begin{tabular}[t]{@{}l@{\hspace{5pt}}l@{\hspace{2em}}l@{\hspace{5pt}}l@{}}
 			\faGlobe & https://joshuatanner.dev/ &
 			\faLinkedin & linkedin.com/in/joshuatanner2 \\
 			\faEnvelope & mindful.jt@gmail.com &
 			\faGithub & github.com/joshuatanner/ \\
-		\end{tabular}
+		\end{tabular}\\
 	\end{tabularx}
-	\rule{\linewidth}{1pt}
+	\par\noindent\rule{\linewidth}{1pt}\entrygap{0.5\baselineskip}
 }
 
 
@@ -45,7 +41,7 @@
 \newcommand{\ebayexpoAward}{\award{\mlt{2016 eBay Innovation Expo Presenter}{2016 eBay社内イノベーション博覧会の発表者}}}
 
 
-\newcommand{\ebaycriticaltalentAward}{\award{\mlt{2018 eBay Critical Talent award (top 1\% performance)}{2018 eBay Critical Talent award (上位1\%の社員)}}}
+\newcommand{\ebaycriticaltalentAward}{\award{\mlt{2018 eBay Critical Talent Award (top 1\%)}{2018 eBay Critical Talent Award (上位1\%の社員)}}}
 
 \newcommand{\jobexpOracle}{
 	\jobexperience{\mlt{Principal Applied Scientist}{プリンシパル応用科学者}}
@@ -53,7 +49,7 @@
 	{Oracle}
 	{\mlt{2024/7}{2024年7月}}
 	{\mlt{Current}{現在}}
-	{\begin{itemize}[noitemsep]
+	{\begin{itemize}
 			\item \mlt{Research into training medicine-specialized LLMs and medical entity linking}{医療に特化したLLMの学習と医療系のエンティティリンキングに関する研究}
 	\end{itemize}}
 }
@@ -64,9 +60,9 @@
 	{\mlt{Mantra Inc}{Mantra株式会社}}
 	{\mlt{2021/12}{2021年12月}}
 	{\mlt{2024/5}{2024年5月}}
-	{\begin{itemize}[noitemsep]
+	{\begin{itemize}
 			\item \mlt{Led NLP engineering (5 engineers) across projects including:}{NLPの研究開発をリード（エンジニア5名）：}
-				\begin{itemize}[noitemsep]
+				\begin{itemize}
 				\item \mlt{Apply LLMs to manga translation, allowing terminology and story aware translation of >30k manga chapters}{LLMを漫画翻訳に応用し、用語やストーリーを考慮した3万話以上の翻訳を達成}
 				\item \mlt{Explore training methods to improve LLM translation, pruning noisy OCR data for fine-tuning}{LLM翻訳の改善に向け、ノイズの多いOCRデータを除外し、ファインチューニング実験を実施}
 				%\item \mlt{Build LLM pipeline for novel translation with LangChain to partially automate translation of 200 novels}{LangChainを用いた小説翻訳のLLMパイプラインの構築により、150冊以上の小説の翻訳を部分的に自動化}
@@ -86,7 +82,7 @@
 	{\mlt{Multiple Companies}{複数社}}
 	{\mlt{2020/1}{2020年1月}}
 	{\mlt{Current}{現在}}
-	{\begin{itemize}[noitemsep]
+	{\begin{itemize}
 		\item \mlt{Led development of interactive translation tool where learners choose each next word from model suggestions}{モデルが提示する次の単語候補を選びながら訳文を組み立てる、語学学習向け翻訳ツールの開発をリード}
 		\item \resumelink{https://github.com/octanove/shiba}{\mlt{Implemented character-level transformer architecture in PyTorch and pretrained it with masked langauge modeling, outperforming state-of-the-art in Japanese topic classification}{文字単位のTransformerをPyTorchで実装し、マスク言語モデリングで事前学習。日本語のトピック分類でSOTAを更新。}}
 		\item \mlt{Rewrite scientific information extraction pipeline using spaCy, increasing micro f1 by more than 20 points}{spaCyを用いた情報抽出のパイプラインを書き直し、F値のマイクロ平均を20点以上改善}
@@ -99,7 +95,7 @@
 	{\mlt{University of Tokyo}{東京大学}}
 	{\mlt{2020/12}{2020年12月}}
 	{\mlt{2021/12}{2021年12月}}
-	{\begin{itemize}[noitemsep]
+	{\begin{itemize}
 			\item \mlt{Research into to retrieval-augmented and explainable grammatical error correction}{説明可能な検索拡張文法誤り訂正の手法の研究}
 	\end{itemize}}
 }
@@ -126,7 +122,7 @@
 	{eBay}
 	{\mlt{2016/11}{2016年11月}}
 	{\mlt{2019/9}{2019年9月}} 
-	{\begin{itemize}[noitemsep]
+	{\begin{itemize}
 		\ebayItemScheduler
 		\ebayItemRevminer
 		\item \mlt{Developed Ruby on Rails web service that allowed non-technical staff to write and schedule messages from chat bot to users } 
@@ -140,7 +136,7 @@
 	{eBay}
 	{\mlt{2015/9}{2015年9月}}
 	{\mlt{2016/11}{2016年11月}}
-	{\begin{itemize}[noitemsep]
+	{\begin{itemize}
 		\ebayItemHSR
 		\ebayItemJava
 		\ebayItemAutomation
@@ -154,7 +150,7 @@
 	{eBay}
 	{\mlt{2013/6}{2013年6月}}
 	{\mlt{2014/9}{2014年9月}}
-	{\begin{itemize}[noitemsep]
+	{\begin{itemize}
 			\item \mlt{Owned and expanded a Rails app that automated Hadoop permission changes and other operations tasks}
 			{Hadoopの権限変更などの運用作業を自動化するRailsアプリを担当し、機能を拡充}
 	\end{itemize}}
@@ -207,7 +203,7 @@
 {\mlt{2021/12 - 2024/5}{2021年12月 - 2024年5月}}
 {{\mlt{Interpretation \& Translation}{逐次通訳と翻訳}}}
 {\mlt{As a software engineer developing automatic Manga translation:}{漫画の自動翻訳を開発するエンジニアとして}
-		\begin{itemize}[noitemsep]
+		\begin{itemize}
 			\item \mlt{Produce technical documentation in Japanese and English}{日本語と英語で技術文書を作成}
 			\item \mlt{Collaborate with translators to design and implement translation evaluation}{翻訳者と連携し、翻訳の評価制度を設計・導入}
 			\item \mlt{Translate business communications}{メールや広報文書を翻訳}
