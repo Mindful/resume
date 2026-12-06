@@ -50,7 +50,14 @@
 	{\mlt{2024/7}{2024年7月}}
 	{\mlt{Current}{現在}}
 	{\begin{itemize}
-			\item \mlt{Research into training medicine-specialized LLMs and medical entity linking}{医療に特化したLLMの学習と医療系のエンティティリンキングに関する研究}
+		\iftoggle{useja}{
+			\item 医療に特化したLLMの学習と医療系のエンティティリンキングに関する研究
+		}{
+			\item \mlt{Pitched and lead development of shared vector-search service to consolidate medical entity linking for LLM and agentic workflows across 7+ teams in multiple organizations}{}
+			\item \mlt{Mentored engineers in an adjacent org on experiment design and evaluation for turning clinical specs into patient-selection code, cutting development time per measure by 85\%}{}
+			\item \mlt{Collaborated with informaticists to build retrieval-augmented LLM workflow for clinical coding, cutting time per file by 40\%}{}
+			\item \mlt{Explored LLM-based structured extraction from clinical notes using automated prompt optimization, LoRA, and soft prompts}{}
+		}
 	\end{itemize}}
 }
 
@@ -63,14 +70,14 @@
 	{\begin{itemize}
 			\item \mlt{Led NLP engineering (5 engineers) across projects including:}{NLPの研究開発をリード（エンジニア5名）：}
 				\begin{itemize}
-				\item \mlt{Apply LLMs to manga translation, allowing terminology and story aware translation of >30k manga chapters}{LLMを漫画翻訳に応用し、用語やストーリーを考慮した3万話以上の翻訳を達成}
-				\item \mlt{Explore training methods to improve LLM translation, pruning noisy OCR data for fine-tuning}{LLM翻訳の改善に向け、ノイズの多いOCRデータを除外し、ファインチューニング実験を実施}
+				\item \mlt{Applied LLMs to manga translation, allowing terminology- and story-aware translation of >30k manga chapters}{LLMを漫画翻訳に応用し、用語やストーリーを考慮した3万話以上の翻訳を達成}
+				\item \mlt{Designed internal translation quality evaluation methods}{社内の翻訳品質評価手法を設計}
+				\item \mlt{Explored training methods to improve LLM translation, pruning noisy OCR data for fine-tuning}{LLM翻訳の改善に向け、ノイズの多いOCRデータを除外し、ファインチューニング実験を実施}
 				%\item \mlt{Build LLM pipeline for novel translation with LangChain to partially automate translation of 200 novels}{LangChainを用いた小説翻訳のLLMパイプラインの構築により、150冊以上の小説の翻訳を部分的に自動化}
 				%\item \mlt{Integrate Mantra's translation technology into multiple multi-billion dollar companies}{Mantraの翻訳技術を複数の数十億ドル規模の企業に統合}
-				\item \mlt{Train multilingual terminology-aware translation models with Fairseq, raising BLEU by $>$10 on multiple languages}{Fairseqで用語を考慮する多言語翻訳モデルを学習し、複数の言語でBLEUスコアが10点以上向上}
-				\item \mlt{Work with professional translators to improve evaluation}{プロの翻訳者と協力し、評価方法を改善}
+				\item \mlt{Trained multilingual terminology-aware translation models in Fairseq, raising BLEU by $>$10 on multiple languages}{Fairseqで用語を考慮する多言語翻訳モデルを学習し、複数の言語でBLEUスコアが10点以上向上}
 			\end{itemize}
-			\item \mlt{Develop mobile application backend using Django and AWS}{DjangoとAWSを使用してモモバイルアプリケーションのバックエンドを開発・保守}
+			\item \mlt{Owned Django backend for mobile language-learning app end to end, including AWS infrastructure, logging, and monitoring}{語学学習アプリのDjangoバックエンドを開発・運用し、AWSインフラ、ログ管理、監視まで一貫して担当}
 			%\item \mlt{Rewrite flagship mobile application from scratch in Flutter}{看板商品モバイルアプリケーションをFlutterで一から書き直し}
 	\end{itemize}}
 }
@@ -83,9 +90,12 @@
 	{\mlt{2020/1}{2020年1月}}
 	{\mlt{Current}{現在}}
 	{\begin{itemize}
-		\item \mlt{Led development of interactive translation tool where learners choose each next word from model suggestions}{モデルが提示する次の単語候補を選びながら訳文を組み立てる、語学学習向け翻訳ツールの開発をリード}
-		\item \resumelink{https://github.com/octanove/shiba}{\mlt{Implemented character-level transformer architecture in PyTorch and pretrained it with masked langauge modeling, outperforming state-of-the-art in Japanese topic classification}{文字単位のTransformerをPyTorchで実装し、マスク言語モデリングで事前学習。日本語のトピック分類でSOTAを更新。}}
-		\item \mlt{Rewrite scientific information extraction pipeline using spaCy, increasing micro f1 by more than 20 points}{spaCyを用いた情報抽出のパイプラインを書き直し、F値のマイクロ平均を20点以上改善}
+		\iftoggle{useja}{}{
+			\item \mlt{Advise on engineering hiring and team leadership, from running design interviews to evaluating research direction}{}
+		}
+		\item \mlt{Led development of interactive translation tool where language learners choose each next word from model suggestions}{モデルが提示する次の単語候補を選びながら訳文を組み立てる、語学学習向け翻訳ツールの開発をリード}
+		\item \resumelink{https://github.com/octanove/shiba}{\mlt{Implemented character-level transformer architecture in PyTorch and pretrained it with masked language modeling, outperforming state-of-the-art in Japanese topic classification}{文字単位のTransformerをPyTorchで実装し、マスク言語モデリングで事前学習。日本語のトピック分類でSOTAを更新。}}
+		\item \mlt{Rebuilt spaCy information extraction pipeline (micro-F1 +20)}{spaCyを用いた情報抽出のパイプラインを書き直し、F値のマイクロ平均を20点以上改善}
 	\end{itemize}}
 }
 
@@ -104,7 +114,7 @@
 %-------------eBay---------------------
 
 
-\newcommand{\ebayItemScheduler}{\item \mlt{Led development of distributed Scala scheduler for outbound messages in eBay's chatbot and Chinese iPhone app}{eBayのチャットボットと中国版iPhoneアプリのメッセージ配信を担うScala製分散スケジューラの開発をリード}}
+\newcommand{\ebayItemScheduler}{\item \mlt{Led development and owned distributed Scala scheduler for outbound messages in eBay's chatbot and Chinese iPhone app}{eBayのチャットボットと中国版iPhoneアプリのメッセージ配信を担うScala製分散スケジューラの開発をリード}}
 
 \newcommand{\ebayItemRevminer}{\item \mlt{Research on extracting noun–adjective pairs from product reviews accepted at eBay's internal conference (25\% acceptance)}{商品レビューからの名詞・形容詞ペア抽出に関する研究がeBay社内研究会での発表に採択（採択率25％）}}
 
@@ -125,7 +135,7 @@
 	{\begin{itemize}
 		\ebayItemScheduler
 		\ebayItemRevminer
-		\item \mlt{Developed Ruby on Rails web service that allowed non-technical staff to write and schedule messages from chat bot to users } 
+		\item \mlt{Developed Ruby on Rails web service that allowed non-technical staff to write and schedule messages from chatbot to users}
 		{Ruby on Railsを利用し、非技術系社員が顧客へのメッセージをカスタマイズし送信をスケジュールできるウェブアプリケーションをゼロから開発}
 	\end{itemize}}
 }
