@@ -9,7 +9,7 @@
 \newcommand{\experience}{\mlt{Experience}{職務経歴}}
 \newcommand{\languages}{\mlt{Languages}{言語}}
 \newcommand{\educationhistory}{\mlt{Education}{学歴}}
-\newcommand{\papers}{\mlt{Research}{研究}}
+\newcommand{\papers}{\mlt{\LARGE Selected Publications}{主な論文}}
 \newcommand{\awards}{\mlt{Awards}{受賞歴}}
 \newcommand{\extras}{\mlt{Projects}{個人開発}}
 \newcommand{\academicservice}{\mlt{Academic Service}{学術活動}}
@@ -65,13 +65,13 @@
 	{\mlt{2021/12}{2021年12月}}
 	{\mlt{2024/5}{2024年5月}}
 	{\begin{itemize}[noitemsep]
-			\item \mlt{Lead NLP engineering (5 engineers) across projects including:}{NLPの研究開発をリード（エンジニア5名）：}
+			\item \mlt{Led NLP engineering (5 engineers) across projects including:}{NLPの研究開発をリード（エンジニア5名）：}
 				\begin{itemize}[noitemsep]
 				\item \mlt{Apply LLMs to manga translation, allowing terminology and story aware translation of >30k manga chapters}{LLMを漫画翻訳に応用し、用語やストーリーを考慮した3万話以上の翻訳を達成}
-				\item \mlt{Explore training methods to improve LLM translation, pruning noisy OCR data for monolingual and bilingual fine-tuning}{ノイズの多いOCRデータを学習データから取り除き、単言語およびバイリンガルのLLMファインチューニングを実施}
+				\item \mlt{Explore training methods to improve LLM translation, pruning noisy OCR data for fine-tuning}{LLM翻訳の改善に向け、ノイズの多いOCRデータを除外し、ファインチューニング実験を実施}
 				%\item \mlt{Build LLM pipeline for novel translation with LangChain to partially automate translation of 200 novels}{LangChainを用いた小説翻訳のLLMパイプラインの構築により、150冊以上の小説の翻訳を部分的に自動化}
 				%\item \mlt{Integrate Mantra's translation technology into multiple multi-billion dollar companies}{Mantraの翻訳技術を複数の数十億ドル規模の企業に統合}
-				\item \mlt{Train multilingual and terminology-aware translation models with Fairseq, improving BLEU on multiple languages by $>$10}{Fairseqを用いて多言語かつ用語認識可能な翻訳モデルを訓練し、複数の言語でのBLEUスコアを10点以上向上さ}
+				\item \mlt{Train multilingual terminology-aware translation models with Fairseq, raising BLEU by $>$10 on multiple languages}{Fairseqで用語を考慮する多言語翻訳モデルを学習し、複数の言語でBLEUスコアが10点以上向上}
 				\item \mlt{Work with professional translators to improve evaluation}{プロの翻訳者と協力し、評価方法を改善}
 			\end{itemize}
 			\item \mlt{Develop mobile application backend using Django and AWS}{DjangoとAWSを使用してモモバイルアプリケーションのバックエンドを開発・保守}
@@ -87,9 +87,9 @@
 	{\mlt{2020/1}{2020年1月}}
 	{\mlt{Current}{現在}}
 	{\begin{itemize}[noitemsep]
-		\item \mlt{Led development of an interactive translation system allowing users to translate by repeatedly selecting from model-suggested words}{翻訳モデルが提案する単語から繰り返し選択して翻訳を構築できるインタラクティブな翻訳システムの開発をリード}
-		\item \mlt{Implemented optimized character-level transformer architecture in PyTorch and pretrained it with masked langauge modeling, outperforming state-of-the-art in Japanese topic classification \href{https://github.com/octanove/shiba}{[link \faExternalLinkSquare*]}}{Googleの「CANINE」論文の超効率トランスフォーマーをPyTorchで実装し、事前学習されたモデルを公開\href{https://github.com/octanove/shiba}{[link \faExternalLinkSquare*]}}
-		\item \mlt{Rewrote scientific information extraction pipeline using spaCy, increasing micro f1 by more than 20 points}{spaCyを用いた情報抽出のパイプラインを書き直し、F値のマイクロ平均を20点以上改善}
+		\item \mlt{Led development of interactive translation tool where learners choose each next word from model suggestions}{モデルが提示する次の単語候補を選びながら訳文を組み立てる、語学学習向け翻訳ツールの開発をリード}
+		\item \resumelink{https://github.com/octanove/shiba}{\mlt{Implemented character-level transformer architecture in PyTorch and pretrained it with masked langauge modeling, outperforming state-of-the-art in Japanese topic classification}{文字単位のTransformerをPyTorchで実装し、マスク言語モデリングで事前学習。日本語のトピック分類でSOTAを更新。}}
+		\item \mlt{Rewrite scientific information extraction pipeline using spaCy, increasing micro f1 by more than 20 points}{spaCyを用いた情報抽出のパイプラインを書き直し、F値のマイクロ平均を20点以上改善}
 	\end{itemize}}
 }
 
@@ -108,11 +108,11 @@
 %-------------eBay---------------------
 
 
-\newcommand{\ebayItemScheduler}{\item \mlt{Lead development of, tested, and owned Scala distributed scheduler that powered proactive messaging for eBay's chat bot and Chinese iPhone app}{eBayのチャットボットと中国版iPhoneアプリの自発的なメッセージを送信するScalaの分散スケジューラとその自動テストの開発を率い、保守}}
+\newcommand{\ebayItemScheduler}{\item \mlt{Led development of distributed Scala scheduler for outbound messages in eBay's chatbot and Chinese iPhone app}{eBayのチャットボットと中国版iPhoneアプリのメッセージ配信を担うScala製分散スケジューラの開発をリード}}
 
-\newcommand{\ebayItemRevminer}{\item \mlt{Research into bootstrapping NLP process to extract informative noun/adjective pairs from product reviews was accepted for presentation at eBay's internal research conference (25\% acceptance rate)}{PythonでspaCyを利用し、商品レビューから有用な名詞と形容詞の組み合わせを抽出するブートストラップ自然言語処理を実装}}
+\newcommand{\ebayItemRevminer}{\item \mlt{Research on extracting noun–adjective pairs from product reviews accepted at eBay's internal conference (25\% acceptance)}{商品レビューからの名詞・形容詞ペア抽出に関する研究がeBay社内研究会での発表に採択（採択率25％）}}
 
-\newcommand{\ebayItemHSR}{\item \mlt{Rearchitected the pipeline used to import shipping charge data from shipping partners, increasing the accuracy of international shipping prices on eBay's search results page by up to 40\%}{提携先の運送会社からデータをインポートするパイプラインを再構築し、eBayの検索結果ページに載る国際配送料の精度を最大で40％改善}}
+\newcommand{\ebayItemHSR}{\item \mlt{Rearchitected the shipping-rate import pipeline, improving international rate accuracy in eBay search results by up to 40\%}{配送料データの取り込みパイプラインを再構築し、eBayの検索結果に表示される国際配送料の精度を最大40％改善}}
 
 \newcommand{\ebayItemAutomation}{\item \mlt{Drove an effort to automate excessive manual operations work, saving team tens of hours of work per week }{インフラやデータ整理などの手作業を自動化する取り組みを率い、国際出荷管理部チームの1週間当たりの手作業時間を数十時間減少させる事に成功}}
 
@@ -155,8 +155,8 @@
 	{\mlt{2013/6}{2013年6月}}
 	{\mlt{2014/9}{2014年9月}}
 	{\begin{itemize}[noitemsep]
-		\item \mlt{Owned and expanded functionality of Ruby on Rails application automating Hadoop permissions changes and other operational tasks}
-		{Hadoopでの権限変更や運用タスクを自動化するRuby on Railsウェブアプリケーションの担当者となり、様々な新機能を開発}
+			\item \mlt{Owned and expanded a Rails app that automated Hadoop permission changes and other operations tasks}
+			{Hadoopの権限変更などの運用作業を自動化するRailsアプリを担当し、機能を拡充}
 	\end{itemize}}
 }
 
@@ -172,7 +172,7 @@
 \newcommand{\projectParasite}{
 	\project{Parasite}
 	{\mlt{2009}{2009年}}
-	{\mlt{Lead development of StarCraft 2 mod reaching more than a million plays per week}{一週間当たりにプレイされた回数が100万回以上に達したStarCraft 2のMODを開発し、その後維持するためにもう1人の開発者と2人のコミュニティ管理者でチームを結成}}
+	{\mlt{Led development of StarCraft 2 mod reaching more than a million plays per week}{週100万回以上のプレイを記録したStarCraft 2のMOD開発をリード}}
 }
 
 % Interpreter work
@@ -265,8 +265,12 @@
 }
 
 
+\newcommand{\paperlexicography}{
+	\paper{Towards Automated Lexicography: Generating and Evaluating Definitions for Learner's Dictionaries}{Y Ide, A Nohejl, \textbf{J Tanner}, H Yanaka, C Lindsay, T Watanabe}{TACL (forthcoming)}{https://arxiv.org/abs/2601.01842}
+}
+
 \newcommand{\papercoam}{
-	\paper{CoAM: Corpus of All-Type Multiword Expressions}{Y Ide, \textbf{J Tanner}, A Noheji, J Hoffman, J Vasselli}{ACL 2025 (Upcoming)}{https://arxiv.org/abs/2412.18151/}
+	\paper{CoAM: Corpus of All-Type Multiword Expressions}{Y Ide, \textbf{J Tanner}, A Nohejl, J Hoffman, J Vasselli, H Kamigaito, T Watanabe}{ACL 2025 Poster}{https://aclanthology.org/2025.acl-long.1311/}
 }
 
 \newcommand{\papermangatranslationllm}{

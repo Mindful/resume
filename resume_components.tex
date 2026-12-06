@@ -8,17 +8,7 @@
 %\usepackage{pxrubrica}
 \usepackage{fontspec} %Set English font
 \usepackage{tabularx}
-\usepackage{url}
-\usepackage{hyperref}
-\definecolor{linkDarkBlue}{rgb}{0.0, 0.0, 0.55}
-
-\hypersetup{
-	colorlinks=true,
-	linkcolor=blue,
-	urlcolor=linkDarkBlue
-}
-
-\urlstyle{same}
+\usepackage[hidelinks]{hyperref}
 
 %https://www.google.com/get/noto/
 \setmainfont[BoldFont=NotoSans-Regular,ItalicFont=NotoSans-LightItalic, BoldItalicFont=NotoSans-Italic]{Noto Sans-Light}
@@ -91,8 +81,10 @@ $\bullet$ \raggedright #1 \\[0.3\baselineskip]
 	 \iftoggle{interpreter}{\textbf{#1 / #2}\\#4}{#1 / #2}\\[0.3\baselineskip]
 }
 
+\newcommand{\resumelink}[2]{\ifstrempty{#1}{#2}{\href{#1}{#2}}}
+
 \newcommand{\paper}[4]{
-\noindent{\textbf{#1}}\\#2\\ #3 \ifstrempty{#4}{}{\href{#4}{[link \faExternalLinkSquare*]}} \\[0.3\baselineskip]
+\noindent\resumelink{#4}{\textbf{#1}\\#2\\#3}\\[0.3\baselineskip]
 }
 
 
