@@ -26,6 +26,7 @@
 
 \renewcommand{\labelitemii}{$\circ$}
 \setlist{nosep}
+\setlist[itemize]{itemsep=1.5pt}
 
 
 
@@ -85,7 +86,8 @@
 \newcommand{\resumelink}[2]{\ifstrempty{#1}{#2}{\href{#1}{#2}}}
 
 \newcommand{\paper}[4]{
-	\noindent\resumelink{#4}{\textbf{#1}\\#2\\#3}\entrygap{0.3\baselineskip}
+	{\raggedright\noindent\resumelink{#4}{\textbf{#1}\\#2\\#3}\par}
+	\vspace{0.3\baselineskip}
 }
 
 
